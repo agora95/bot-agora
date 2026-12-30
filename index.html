@@ -219,14 +219,12 @@ Combo Mirada Perfecta | $25.000 | Lifting + perfilado de cejas</textarea>
 
     const t = idOrText.toLowerCase();
 
-    // Detectar comprobante o pase a humano
     if (t === "btn_humano" || t.includes("comprobante") || t.includes("transferi") || t.includes("persona")) {
       pausadoHumano = true;
       addBubble(`Perfecto 🙌 Ya derivé tu consulta a ${cfg.NOMBRE_NEGOCIO}. En breve te responden personalmente por este mismo chat.`);
       return;
     }
 
-    // Menú de servicios
     if (t === "btn_servicios") {
       let lista = "Estas son las opciones principales:\n\n";
       cfg.ITEMS.forEach(it => {
@@ -267,7 +265,6 @@ Combo Mirada Perfecta | $25.000 | Lifting + perfilado de cejas</textarea>
       return;
     }
 
-    // Chequear palabras detonantes
     const triggers = [...cfg.TRIGGERS_BASE, ...cfg.TRIGGERS_EXTRA, cfg.NOMBRE_NEGOCIO.toLowerCase()];
     const disparo = triggers.some(w => w && t.includes(w));
 
@@ -302,72 +299,6 @@ Combo Mirada Perfecta | $25.000 | Lifting + perfilado de cejas</textarea>
   }
 
   resetSimulador();
-  const CONFIG = {
-  "NOMBRE_NEGOCIO": "Estudio Bella",
-  "RUBRO": "Estética y belleza",
-  "DIRECCION": "Av. Mitre 450, Brandsen (frente a la plaza)",
-  "MAPS_URL": "https://maps.google.com/?q=Brandsen",
-  "ENVIOS": "Solo en local con turno previo.",
-  "HORARIOS": "Lunes a sábado de 9:00 a 19:00 hs",
-  "DINAMICA": "Con turno previo",
-  "CATALOGO_URL": "https://agora95.github.io/ejemplo",
-  "PAGOS": "Efectivo, transferencia y Mercado Pago",
-  "MSG_CIERRE": "Decime tu nombre y qué día/horario preferís para dejarte agendada.",
-  "ITEMS": [
-    {
-      "id": "item_1",
-      "nombre": "Lifting de pestañas",
-      "precio": "$18.000",
-      "detalle": "Dura 45 min, incluye tinte"
-    },
-    {
-      "id": "item_2",
-      "nombre": "Perfilado de cejas",
-      "precio": "$9.500",
-      "detalle": "Dura 25 min con diseño personalizado"
-    },
-    {
-      "id": "item_3",
-      "nombre": "Combo Mirada Perfecta",
-      "precio": "$25.000",
-      "detalle": "Lifting + perfilado de cejas"
-    }
-  ],
-  "TRIGGERS_EXTRA": [
-    "lifting",
-    "cejas",
-    "pestañas",
-    "combo",
-    "seña"
-  ],
-  "TRIGGERS_BASE": [
-    "hola quiero",
-    "info",
-    "informacion",
-    "precio",
-    "precios",
-    "cuanto sale",
-    "cuanto cuesta",
-    "valor",
-    "horario",
-    "horarios",
-    "ubicacion",
-    "direccion",
-    "donde estan",
-    "donde quedan",
-    "turno",
-    "turnos",
-    "disponibilidad",
-    "catalogo",
-    "lista",
-    "presupuesto",
-    "cotizar",
-    "envio",
-    "envios",
-    "formas de pago",
-    "menu"
-  ]
-};
 </script>
 </body>
 </html>
